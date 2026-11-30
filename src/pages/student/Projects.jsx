@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { ArrowRight, CalendarClock, FolderGit2 } from "lucide-react";
+import { ArrowRight, FolderGit2 } from "lucide-react";
 
 import { fetchProjects, clearProjectError } from "../../features/student/projectSlice";
-import { formatDate } from "../../utils/date";
 import { SkeletonCardGrid } from "../../components/common/Skeleton";
 import { PageHeader, AlertBanner, EmptyState } from "../../components/common";
 import { ButtonLink } from "../../components/ui/Button";
@@ -78,26 +77,11 @@ const Projects = () => {
                                 {project.description || "No description."}
                             </p>
 
-                            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4">
+                            <dl className="mt-5 border-t border-line pt-4">
                                 <div className="min-w-0">
                                     <dt className="technical-label">Difficulty</dt>
                                     <dd className="mt-1.5 break-words text-sm font-medium text-fg">
                                         {project.difficulty || "-"}
-                                    </dd>
-                                </div>
-
-                                <div className="min-w-0">
-                                    <dt className="technical-label">Deadline</dt>
-                                    <dd className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-fg">
-                                        <CalendarClock
-                                            size={14}
-                                            strokeWidth={2}
-                                            aria-hidden="true"
-                                            className="shrink-0 text-subtle"
-                                        />
-                                        <span className="min-w-0 break-words">
-                                            {formatDate(project.deadline)}
-                                        </span>
                                     </dd>
                                 </div>
                             </dl>

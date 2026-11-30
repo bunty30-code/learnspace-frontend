@@ -6,7 +6,6 @@ import { ArrowLeft, Clock, FileText } from "lucide-react";
 
 import { fetchProjectDetail, clearCurrentProject, clearProjectError } from "../../features/student/projectSlice";
 import { fetchSubmissions, submitProject, clearSubmissionError } from "../../features/student/submissionSlice";
-import { formatDate } from "../../utils/date";
 import { Skeleton, SkeletonLine } from "../../components/common/Skeleton";
 import { PageHeader, AlertBanner } from "../../components/common";
 import Button from "../../components/ui/Button";
@@ -131,11 +130,9 @@ const ProjectDetail = () => {
 
                 <div className="rule-line my-6" />
 
-                <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <dl className="grid gap-5 sm:grid-cols-2">
                     {[
                         { label: "Difficulty", value: project.difficulty || "-" },
-                        { label: "Deadline", value: formatDate(project.deadline) },
-                        { label: "Required Skills", value: project.required_skills || "-" },
                         { label: "Requirements", value: project.requirements || "-" },
                     ].map((field) => (
                         <div key={field.label} className="min-w-0">

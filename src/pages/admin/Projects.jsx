@@ -22,9 +22,7 @@ const emptyForm = {
     course_id: "",
     title: "",
     description: "",
-    required_skills: "",
     difficulty: "Beginner",
-    deadline: "",
     requirements: "",
     status: "draft",
 };
@@ -80,17 +78,6 @@ const ProjectForm = ({ form, setters, courses, onSubmit, onCancel, saving, submi
                 />
             </Field>
 
-            <Field label="Required Skills">
-                <Input
-                    type="text"
-                    value={form.required_skills}
-                    onChange={(e) =>
-                        setters.setField("required_skills", e.target.value)
-                    }
-                    placeholder="React, Laravel"
-                />
-            </Field>
-
             <Field label="Difficulty">
                 <Select
                     value={form.difficulty}
@@ -102,16 +89,6 @@ const ProjectForm = ({ form, setters, courses, onSubmit, onCancel, saving, submi
                     <option>Intermediate</option>
                     <option>Advanced</option>
                 </Select>
-            </Field>
-
-            <Field label="Deadline">
-                <Input
-                    type="date"
-                    value={form.deadline}
-                    onChange={(e) =>
-                        setters.setField("deadline", e.target.value)
-                    }
-                />
             </Field>
 
             <Field label="Status">
@@ -192,9 +169,7 @@ const Projects = () => {
             course_id: String(project.course_id || ""),
             title: project.title || "",
             description: project.description || "",
-            required_skills: project.required_skills || "",
             difficulty: project.difficulty || "Beginner",
-            deadline: project.deadline ? project.deadline.slice(0, 10) : "",
             requirements: project.requirements || "",
             status: project.status || "draft",
         });
@@ -212,9 +187,7 @@ const Projects = () => {
                 course_id: Number(form.course_id),
                 title: form.title,
                 description: form.description || null,
-                required_skills: form.required_skills || null,
                 difficulty: form.difficulty || null,
-                deadline: form.deadline || null,
                 requirements: form.requirements || null,
                 status: form.status,
             })
@@ -233,9 +206,7 @@ const Projects = () => {
                     course_id: Number(form.course_id),
                     title: form.title,
                     description: form.description || null,
-                    required_skills: form.required_skills || null,
                     difficulty: form.difficulty || null,
-                    deadline: form.deadline || null,
                     requirements: form.requirements || null,
                     status: form.status,
                 },
@@ -359,25 +330,6 @@ const Projects = () => {
                                         <span className="technical-label">
                                             {project.course?.title || "—"}
                                         </span>
-
-                                        {project.deadline && (
-                                            <>
-                                                <span
-                                                    aria-hidden="true"
-                                                    className="text-subtle"
-                                                >
-                                                    ·
-                                                </span>
-
-                                                <span className="technical-label">
-                                                    Deadline{" "}
-                                                    {project.deadline.slice(
-                                                        0,
-                                                        10
-                                                    )}
-                                                </span>
-                                            </>
-                                        )}
                                     </div>
                                 </div>
 
