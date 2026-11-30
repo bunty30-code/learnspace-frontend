@@ -44,7 +44,7 @@ const LessonForm = ({ form, setters, onSubmit, onCancel, saving, submitLabel }) 
                     required
                     value={form.title}
                     onChange={(e) => setters.setTitle(e.target.value)}
-                    placeholder="Lesson ka naam"
+                    placeholder="Lesson title"
                 />
             </Field>
 
@@ -74,7 +74,7 @@ const LessonForm = ({ form, setters, onSubmit, onCancel, saving, submitLabel }) 
                     onChange={(e) => {
                         const file = e.target.files?.[0] || null;
                         if (file && !file.name.endsWith(".md")) {
-                            toast.error("Sirf .md file allow hai!");
+                            toast.error("Only .md files are allowed.");
                             e.target.value = "";
                             return;
                         }

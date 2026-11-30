@@ -66,7 +66,7 @@ const ProjectForm = ({ form, setters, courses, onSubmit, onCancel, saving, submi
                     required
                     value={form.title}
                     onChange={(e) => setters.setField("title", e.target.value)}
-                    placeholder="Project ka naam"
+                    placeholder="Project title"
                 />
             </Field>
 

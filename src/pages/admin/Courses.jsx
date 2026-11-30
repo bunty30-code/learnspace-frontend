@@ -75,7 +75,7 @@ const CourseForm = ({ initialData, onCancel, onSubmit, saving }) => {
                     required
                     value={initialData.title}
                     onChange={(e) => initialData.setTitle(e.target.value)}
-                    placeholder="Course ka naam"
+                    placeholder="Course title"
                 />
             </Field>
 
@@ -247,7 +247,7 @@ const LessonInlineForm = ({ courseId, order, onCreated, onCancel }) => {
                         onChange={(e) => {
                             const file = e.target.files?.[0] || null;
                             if (file && !file.name.endsWith(".md")) {
-                                toast.error("Sirf .md file allow hai!");
+                                toast.error("Only .md files are allowed.");
                                 e.target.value = "";
                                 return;
                             }
