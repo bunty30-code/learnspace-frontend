@@ -958,7 +958,7 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, td, th, label, code {
     .ticker-track {
         display: flex;
         width: max-content;
-        animation: ticker-scroll var(--ticker-duration, 70s) linear infinite;
+        animation: ticker-scroll var(--ticker-duration, 45s) linear infinite;
         will-change: transform;
     }
     /* Har half apna trailing gap rakhta hai, isliye 50% track == ek full copy —
