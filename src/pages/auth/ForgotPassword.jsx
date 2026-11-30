@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 
 import {
+    clearAuthError,
     clearPasswordResetMessage,
     forgotUserPassword,
 } from "../../features/auth/authSlice";
@@ -14,12 +15,13 @@ import Button from "../../components/ui/Button";
 const ForgotPassword = () => {
     const dispatch = useDispatch();
 
-    const { loading, validationErrors, error } = useSelector((state) => state.auth);
+    const { loading, validationErrors, error, passwordResetMessage } = useSelector((state) => state.auth);
 
     const [email, setEmail] = useState("");
 
     useEffect(() => {
         return () => {
+            dispatch(clearAuthError());
             dispatch(clearPasswordResetMessage());
         };
     }, [dispatch]);
@@ -34,6 +36,7 @@ const ForgotPassword = () => {
             title="Reset your password"
             subtitle="We'll email you a link to set a new one."
             error={error}
+            success={passwordResetMessage}
         >
             <form onSubmit={handleSubmit} className="space-y-5">
                 <AuthField id="email" label="Email" error={validationErrors?.email?.[0]}>
