@@ -269,7 +269,7 @@ const Landing = () => {
                             </ButtonLink>
 
                             <ButtonLink to="/login" variant="secondary" size="lg">
-                                Log in
+                                Continue Learning...
                             </ButtonLink>
                         </div>
 
